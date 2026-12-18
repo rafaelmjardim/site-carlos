@@ -1,0 +1,88 @@
+import type { Bread, BreadCategory } from "@/types";
+import { photos } from "./photos";
+
+export const categories: BreadCategory[] = ["Pães", "Folhados", "Doces"];
+
+/* Conteúdo de exemplo: nomes, preços e receitas devem ser confirmados com o cliente. */
+export const breads: Bread[] = [
+  {
+    slug: "pao-da-casa",
+    name: "Pão da Casa",
+    category: "Pães",
+    price: 28,
+    summary: "Levain, casca escura e miolo aberto.",
+    description: "O pão que abre a fornada. Massa de longa fermentação, assada até a casca cantar quando sai do forno.",
+    ingredients: ["Farinha de trigo", "Farinha integral", "Água", "Levain", "Sal marinho"],
+    fermentation: "36 horas, a frio",
+    photo: photos.loaves,
+    gallery: [photos.kneading, photos.basket],
+    ratio: "portrait",
+  },
+  {
+    slug: "miche-integral",
+    name: "Miche Integral",
+    category: "Pães",
+    price: 34,
+    summary: "Grande, rústico, feito para durar a semana.",
+    description: "Um pão redondo e generoso, de sabor profundo e levemente ácido, que melhora no segundo dia.",
+    ingredients: ["Farinha integral", "Centeio", "Água", "Levain", "Sal marinho"],
+    fermentation: "30 horas",
+    photo: photos.basket,
+    gallery: [photos.counter, photos.loaves],
+    ratio: "landscape",
+  },
+  {
+    slug: "croissant-de-manteiga",
+    name: "Croissant de Manteiga",
+    category: "Folhados",
+    price: 14,
+    summary: "Três dias de dobras.",
+    description: "Laminado à mão, com camadas finas que estalam e um centro macio.",
+    ingredients: ["Farinha de trigo", "Manteiga", "Leite", "Açúcar", "Fermento natural", "Sal"],
+    fermentation: "72 horas",
+    photo: photos.croissants,
+    gallery: [photos.croissantsDark, photos.shelves],
+    ratio: "square",
+  },
+  {
+    slug: "pain-au-chocolat",
+    name: "Pain au Chocolat",
+    category: "Folhados",
+    price: 16,
+    summary: "Duas barras de chocolate meio amargo.",
+    description: "A mesma massa do croissant, enrolada em torno de chocolate que ainda chega morno ao balcão.",
+    ingredients: ["Farinha de trigo", "Manteiga", "Chocolate 55%", "Leite", "Fermento natural"],
+    fermentation: "72 horas",
+    photo: photos.chocolatines,
+    gallery: [photos.croissants, photos.display],
+    ratio: "portrait",
+  },
+  {
+    slug: "rosca-de-canela",
+    name: "Rosca de Canela",
+    category: "Doces",
+    price: 15,
+    summary: "Brioche, canela e calda.",
+    description: "Massa amanteigada enrolada com canela e açúcar mascavo, pincelada com calda ao sair do forno.",
+    ingredients: ["Farinha de trigo", "Ovos", "Manteiga", "Canela", "Açúcar mascavo"],
+    fermentation: "18 horas",
+    photo: photos.pastries,
+    gallery: [photos.display, photos.wood],
+    ratio: "landscape",
+  },
+  {
+    slug: "bolo-do-dia",
+    name: "Bolo do Dia",
+    category: "Doces",
+    price: 12,
+    summary: "Muda conforme a feira.",
+    description: "Uma receita simples, por fatia, com a fruta que estiver melhor na semana.",
+    ingredients: ["Farinha de trigo", "Ovos", "Manteiga", "Frutas da estação"],
+    fermentation: "Sem fermentação longa",
+    photo: photos.display,
+    gallery: [photos.pastries, photos.interior],
+    ratio: "square",
+  },
+];
+
+export const getBread = (slug: string) => breads.find((bread) => bread.slug === slug);
